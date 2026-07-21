@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "ZahlungAusgefuehrt",
+  "namespace": "de.arbeitsagentur.leistungserbringung",
+  "doc": "A benefit payment was executed (Zahlung ausgefuehrt). Financial + PII.",
+  "fields": [
+    { "name": "zahlung_id", "type": "string" },
+    { "name": "antrag_id", "type": "string" },
+    { "name": "arbeitssuchender_id", "type": "string", "doc": "Job-seeker identifier / KEY" },
+    { "name": "betrag_euro", "type": "double", "doc": "Paid amount in EUR" },
+    { "name": "leistungsart", "type": { "type": "enum", "name": "Leistungsart", "symbols": ["ALG_I", "ALG_II", "BUERGERGELD", "KINDERGELD", "KINDERZUSCHLAG"] } },
+    { "name": "zahlungsart", "type": { "type": "enum", "name": "Zahlungsart", "symbols": ["UEBERWEISUNG", "VERRECHNUNG"] } },
+    { "name": "waehrung", "type": "string", "default": "EUR" },
+    { "name": "zahlung_am_ts", "type": "long", "doc": "Payment timestamp, epoch millis" }
+  ]
+}

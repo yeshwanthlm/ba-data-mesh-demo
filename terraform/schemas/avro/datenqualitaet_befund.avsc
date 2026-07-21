@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "DatenqualitaetBefund",
+  "namespace": "de.arbeitsagentur.governance",
+  "doc": "A data quality finding raised by the Governance domain.",
+  "fields": [
+    { "name": "befund_id", "type": "string" },
+    { "name": "domain", "type": "string" },
+    { "name": "topic", "type": "string" },
+    { "name": "regel", "type": "string", "doc": "Data quality rule that was violated" },
+    { "name": "schweregrad", "type": { "type": "enum", "name": "Schweregrad", "symbols": ["INFO", "WARNUNG", "KRITISCH"] } },
+    { "name": "beschreibung", "type": "string" },
+    { "name": "betroffene_datensaetze", "type": "long", "default": 0 },
+    { "name": "festgestellt_am_ts", "type": "long", "doc": "Detection timestamp, epoch millis" }
+  ]
+}

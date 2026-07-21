@@ -1,0 +1,20 @@
+{
+  "type": "record",
+  "name": "ArbeitssuchenderRegistriert",
+  "namespace": "de.arbeitsagentur.arbeitsvermittlung",
+  "doc": "Registration event for a job seeker (Arbeitssuchender). Contains PII.",
+  "fields": [
+    { "name": "arbeitssuchender_id", "type": "string", "doc": "Stable job-seeker identifier / KEY" },
+    { "name": "vorname", "type": "string", "doc": "First name (PII)" },
+    { "name": "nachname", "type": "string", "doc": "Last name (PII)" },
+    { "name": "geburtsdatum", "type": "string", "doc": "Date of birth ISO-8601 (PII)" },
+    { "name": "geschlecht", "type": { "type": "enum", "name": "Geschlecht", "symbols": ["W", "M", "D", "UNBEKANNT"] } },
+    { "name": "plz", "type": "string", "doc": "Postal code" },
+    { "name": "ort", "type": "string", "doc": "City" },
+    { "name": "staatsangehoerigkeit", "type": "string", "doc": "Nationality" },
+    { "name": "qualifikation", "type": "string", "doc": "Highest qualification / profession" },
+    { "name": "ausbildungsniveau", "type": { "type": "enum", "name": "Ausbildungsniveau", "symbols": ["OHNE_ABSCHLUSS", "HAUPTSCHULE", "REALSCHULE", "ABITUR", "AUSBILDUNG", "BACHELOR", "MASTER", "PROMOTION"] } },
+    { "name": "arbeitsagentur_id", "type": "string", "doc": "Regional agency office identifier" },
+    { "name": "registriert_am_ts", "type": "long", "doc": "Registration timestamp, epoch millis" }
+  ]
+}

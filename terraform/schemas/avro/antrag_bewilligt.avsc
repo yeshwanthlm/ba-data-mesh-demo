@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "AntragBewilligt",
+  "namespace": "de.arbeitsagentur.leistungserbringung",
+  "doc": "A benefit application was approved (Antrag bewilligt).",
+  "fields": [
+    { "name": "antrag_id", "type": "string" },
+    { "name": "arbeitssuchender_id", "type": "string", "doc": "Job-seeker identifier / KEY" },
+    { "name": "leistungsart", "type": { "type": "enum", "name": "Leistungsart", "symbols": ["ALG_I", "ALG_II", "BUERGERGELD", "KINDERGELD", "KINDERZUSCHLAG"] } },
+    { "name": "bewilligter_betrag_euro", "type": "double", "doc": "Approved monthly amount in EUR" },
+    { "name": "bewilligung_von", "type": "string", "doc": "Approval valid from, ISO-8601 date" },
+    { "name": "bewilligung_bis", "type": "string", "doc": "Approval valid until, ISO-8601 date" },
+    { "name": "status", "type": { "type": "enum", "name": "BewilligungStatus", "symbols": ["BEWILLIGT", "TEILBEWILLIGT", "ABGELEHNT"] } },
+    { "name": "bewilligt_am_ts", "type": "long", "doc": "Approval timestamp, epoch millis" }
+  ]
+}

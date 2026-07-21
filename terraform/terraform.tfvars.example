@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars and fill in your Confluent Cloud Resource Management
+# API key/secret (owned by an OrganizationAdmin). Never commit terraform.tfvars.
+confluent_cloud_api_key    = "YOUR_CLOUD_API_KEY"
+confluent_cloud_api_secret = "YOUR_CLOUD_API_SECRET"
+
+# Optional overrides (defaults shown):
+# prefix                    = "ba"
+# environment_name          = "ba-data-mesh"
+# cloud_provider            = "AWS"
+# cloud_region              = "eu-central-1"
+# stream_governance_package = "ADVANCED"
+# flink_max_cfu             = 10
+# topic_partitions          = 6

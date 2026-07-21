@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "PiiScanCompleted",
+  "namespace": "de.arbeitsagentur.governance",
+  "doc": "A PII scan completed for a given topic (GDPR compliance monitoring).",
+  "fields": [
+    { "name": "scan_id", "type": "string" },
+    { "name": "domain", "type": "string" },
+    { "name": "topic", "type": "string" },
+    { "name": "pii_felder", "type": { "type": "array", "items": "string" }, "doc": "Detected PII field names" },
+    { "name": "anzahl_pii_felder", "type": "int", "default": 0 },
+    { "name": "status", "type": { "type": "enum", "name": "ScanStatus", "symbols": ["OK", "HANDLUNGSBEDARF"] } },
+    { "name": "scan_abgeschlossen_am_ts", "type": "long", "doc": "Scan completion timestamp, epoch millis" }
+  ]
+}

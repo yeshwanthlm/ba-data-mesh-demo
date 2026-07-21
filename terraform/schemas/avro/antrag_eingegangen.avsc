@@ -1,0 +1,13 @@
+{
+  "type": "record",
+  "name": "AntragEingegangen",
+  "namespace": "de.arbeitsagentur.leistungserbringung",
+  "doc": "A benefit application was received (Antrag eingegangen). Contains PII.",
+  "fields": [
+    { "name": "antrag_id", "type": "string" },
+    { "name": "arbeitssuchender_id", "type": "string", "doc": "Job-seeker identifier / KEY" },
+    { "name": "leistungsart", "type": { "type": "enum", "name": "Leistungsart", "symbols": ["ALG_I", "ALG_II", "BUERGERGELD", "KINDERGELD", "KINDERZUSCHLAG"] } },
+    { "name": "beantragter_betrag_euro", "type": "double", "doc": "Requested monthly amount in EUR" },
+    { "name": "eingegangen_am_ts", "type": "long", "doc": "Received timestamp, epoch millis" }
+  ]
+}

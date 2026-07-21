@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "VermittlungErfolgt",
+  "namespace": "de.arbeitsagentur.arbeitsvermittlung",
+  "doc": "A job seeker was successfully placed into employment.",
+  "fields": [
+    { "name": "vermittlung_id", "type": "string" },
+    { "name": "arbeitssuchender_id", "type": "string", "doc": "Job-seeker identifier / KEY" },
+    { "name": "arbeitgeber", "type": "string" },
+    { "name": "branche", "type": "string" },
+    { "name": "stellenbezeichnung", "type": "string" },
+    { "name": "beschaeftigungsart", "type": { "type": "enum", "name": "Beschaeftigungsart", "symbols": ["VOLLZEIT", "TEILZEIT", "MINIJOB", "BEFRISTET", "AUSBILDUNG"] } },
+    { "name": "gehalt_brutto_monat", "type": "double", "doc": "Gross monthly salary in EUR" },
+    { "name": "vermittelt_am_ts", "type": "long", "doc": "Placement timestamp, epoch millis" }
+  ]
+}

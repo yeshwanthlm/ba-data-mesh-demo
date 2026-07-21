@@ -1,0 +1,13 @@
+{
+  "type": "record",
+  "name": "ArbeitssuchenderAktualisiert",
+  "namespace": "de.arbeitsagentur.arbeitsvermittlung",
+  "doc": "Profile update event for a job seeker.",
+  "fields": [
+    { "name": "arbeitssuchender_id", "type": "string", "doc": "Job-seeker identifier / KEY" },
+    { "name": "feld", "type": "string", "doc": "Name of the changed profile field" },
+    { "name": "alter_wert", "type": ["null", "string"], "default": null },
+    { "name": "neuer_wert", "type": ["null", "string"], "default": null },
+    { "name": "aktualisiert_am_ts", "type": "long", "doc": "Update timestamp, epoch millis" }
+  ]
+}

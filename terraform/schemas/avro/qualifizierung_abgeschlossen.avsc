@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "QualifizierungAbgeschlossen",
+  "namespace": "de.arbeitsagentur.arbeitsvermittlung",
+  "doc": "A job seeker completed a training / qualification measure (Massnahme).",
+  "fields": [
+    { "name": "qualifizierung_id", "type": "string" },
+    { "name": "arbeitssuchender_id", "type": "string", "doc": "Job-seeker identifier / KEY" },
+    { "name": "massnahme_name", "type": "string" },
+    { "name": "massnahme_typ", "type": { "type": "enum", "name": "MassnahmeTyp", "symbols": ["UMSCHULUNG", "WEITERBILDUNG", "SPRACHKURS", "BEWERBUNGSTRAINING", "PRAKTIKUM"] } },
+    { "name": "anbieter", "type": "string" },
+    { "name": "zertifikat_erhalten", "type": "boolean", "default": true },
+    { "name": "abgeschlossen_am_ts", "type": "long", "doc": "Completion timestamp, epoch millis" }
+  ]
+}
